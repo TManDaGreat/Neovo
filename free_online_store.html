@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neovo</title>
+  <meta name="description" content="Neovo Clothing Brand Online Store - Minimal and Future-inspired Streetwear." />
+  <style>
+    :root{--bg:#f7f7fb;--card:#fff;--accent:#0f172a;--muted:#6b7280;--pill:#eef2ff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--accent)}
+    header{background:linear-gradient(90deg,#111827,#0b1220);color:#fff;padding:28px 16px;text-align:center}
+    header h1{margin:0;font-size:clamp(20px,3vw,32px)}
+    .topbar{max-width:1100px;margin:18px auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .container{max-width:1100px;margin:24px auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(12,13,20,0.06)}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    .product h3{margin:8px 0 4px;font-size:16px}
+    .product p.price{margin:0;color:var(--accent);font-weight:600}
+    .product .meta{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+    button{cursor:pointer;border:0;background:#111827;color:white;padding:8px 10px;border-radius:8px}
+    .cart{position:sticky;top:20px}
+    .cart h3{margin:0 0 8px}
+    .cart-list{max-height:420px;overflow:auto;margin-bottom:12px}
+    .cart-item{display:flex;gap:10px;padding:8px;border-radius:8px;align-items:center}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+    .qty{display:flex;gap:6px;align-items:center}
+    .muted{color:var(--muted);font-size:13px}
+    footer{max-width:1100px;margin:36px auto 80px;padding:0 16px;color:var(--muted);text-align:center}
+    .empty{padding:28px;text-align:center;color:var(--muted)}
+    .badge{background:var(--pill);padding:6px 10px;border-radius:999px;font-weight:600;color:#3730a3}
+    .search{display:flex;gap:8px;margin-bottom:16px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6e9ef}
+    .hero{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}.cart{position:relative;top:unset}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div style="font-weight:700">Neovo — Clothing Brand</div>
+          <div class="muted" style="font-size:13px">Minimal + Future-inspired streetwear. Payments handled offline or with your provider.</div>
+        </div>
+      </div>
+      <div class="badge">Completely free hosting options available</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section>
+        <div class="hero">
+          <div>
+            <h2 style="margin:0">Products</h2>
+            <div class="muted">Click "Buy" to add to cart.</div>
+          </div>
+          <div class="search">
+            <input id="search" placeholder="Search products (name or tag)..." />
+            <button id="clearSearch">Clear</button>
+          </div>
+        </div>
+
+        <div class="products card" id="productGrid">
+          <!-- products injected here -->
+        </div>
+      </section>
+
+      <aside class="cart card">
+        <h3>Your Cart</h3>
+        <div class="cart-list" id="cartList">
+          <div class="empty">Your cart is empty</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="muted">Subtotal</div>
+          <div id="subtotal">$0.00</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button id="checkoutBtn">Checkout (Mock)</button>
+          <button id="clearCartBtn" style="background:#ef4444">Clear</button>
+        </div>
+        <div class="muted" style="margin-top:10px;font-size:13px">Static demo — real payments need a processor (Stripe/PayPal).</div>
+      </aside>
+    </div>
+
+    <section style="margin-top:20px" class="card">
+      <h3 style="margin-top:0">Notes & How to publish</h3>
+      <ul>
+        <li>Push this HTML file to a GitHub repository and enable <strong>GitHub Pages</strong>.</li>
+        <li>Alternatively, use Netlify or Vercel free tiers.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="muted">Neovo — Minimal streetwear. Edit product data in the JavaScript section of this file.</div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      { id: 'p1', title: 'Neovo Core Hoodie', price: 45.00, img: 'https://via.placeholder.com/600x400?text=Neovo+Hoodie', tags:['hoodie','clothing'] },
+      { id: 'p2', title: 'Tech Essential Tee', price: 25.00, img: 'https://via.placeholder.com/600x400?text=Neovo+Tee', tags:['tshirt','clothing'] },
+      { id: 'p3', title: 'Future Cargo Pants', price: 60.00, img: 'https://via.placeholder.com/600x400?text=Neovo+Pants', tags:['pants','clothing'] },
+      { id: 'p4', title: 'Vision Shorts', price: 35.00, img: 'https://via.placeholder.com/600x400?text=Neovo+Shorts', tags:['shorts','clothing'] },
+      { id: 'p5', title: 'Neovo Snapback', price: 20.00, img: 'https://via.placeholder.com/600x400?text=Neovo+Hat', tags:['hat','accessory'] }
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const cartList = document.getElementById('cartList');
+    const subtotalEl = document.getElementById('subtotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const searchInput = document.getElementById('search');
+    const clearSearch = document.getElementById('clearSearch');
+
+    let CART = JSON.parse(localStorage.getItem('neovo_cart') || '{}');
+
+    function formatMoney(n){return '$' + n.toFixed(2)}
+
+    function renderProducts(filter=''){
+      productGrid.innerHTML = '';
+      const q = filter.trim().toLowerCase();
+      const items = PRODUCTS.filter(p => !q || p.title.toLowerCase().includes(q) || (p.tags||[]).some(t => t.includes(q)));
+      for(const p of items){
+        const el = document.createElement('div'); el.className = 'product card';
+        el.innerHTML = `<img src="${p.img}" alt="${p.title}" /><h3>${p.title}</h3><div class="muted">${p.tags.join(', ')}</div><p class="price">${formatMoney(p.price)}</p><div class="meta"><div style="display:flex;gap:8px;align-items:center"><button data-add="${p.id}">Buy</button></div><div style="font-size:13px;color:var(--muted)">ID: ${p.id}</div></div>`;
+        productGrid.appendChild(el);
+      }
+      if(items.length===0){ productGrid.innerHTML = '<div class="empty">No products match your search.</div>' }
+    }
+
+    function saveCart(){ localStorage.setItem('neovo_cart', JSON.stringify(CART)); }
+    function addToCart(id){ CART[id] = (CART[id]||0) + 1; saveCart(); renderCart(); }
+    function removeFromCart(id){ delete CART[id]; saveCart(); renderCart(); }
+    function changeQty(id, delta){ CART[id] = Math.max(0,(CART[id]||0)+delta); if(CART[id]===0) delete CART[id]; saveCart(); renderCart(); }
+
+    function renderCart(){
+      const keys = Object.keys(CART);
+      cartList.innerHTML = '';
+      if(keys.length===0){ cartList.innerHTML = '<div class="empty">Your cart is empty</div>'; subtotalEl.textContent='$0.00'; return; }
+      let subtotal = 0;
+      for(const id of keys){
+        const qty = CART[id];
+        const prod = PRODUCTS.find(p=>p.id===id) || {title:id,price:0,img:'https://via.placeholder.com/100'};
+        subtotal += prod.price*qty;
+        const item = document.createElement('div'); item.className='cart-item';
+        item.innerHTML=`<img src="${prod.img}" /><div style="flex:1"><div style="font-weight:700">${prod.title}</div><div class="muted">${formatMoney(prod.price)} × ${qty} = ${formatMoney(prod.price*qty)}</div></div><div class="qty"><button data-dec="${id}">−</button><div style="min-width:22px;text-align:center">${qty}</div><button data-inc="${id}">+</button><button data-rem="${id}" style="background:#ef4444;margin-left:6px">✕</button></div>`;
+        cartList.appendChild(item);
+      }
+      subtotalEl.textContent = formatMoney(subtotal);
+    }
+
+    checkoutBtn.addEventListener('click', ()=>{
+      const keys = Object.keys(CART);
+      if(keys.length===0){ alert('Cart is empty. Add items before checkout.'); return; }
+      const order={id:'ORD-'+Date.now().toString(36).toUpperCase(),items:keys.map(k=>({id:k,qty:CART[k]})),total:Object.keys(CART).reduce((s,k)=>{const p=PRODUCTS.find(x=>x.id===k);return s+(p?p.price:0)*CART[k];},0)};
+      const summary=[`Order ID: ${order.id}`, ...order.items.map(it=>`${it.qty} x ${it.id}`), `Total: ${formatMoney(order.total)}`].join('\n');
+      alert('MOCK CHECKOUT — copy this summary and process payment manually:\n\n'+summary);
+      CART={}; saveCart(); renderCart();
+    });
+
+    document.body.addEventListener('click', (e)=>{
+      const add = e.target.closest('[data-add]'); if(add){ addToCart(add.dataset.add); return; }
+      const inc = e.target.closest('[data-inc]'); if(inc){ changeQty(inc.dataset.inc,1); return; }
+      const dec = e.target.closest('[data-dec]'); if(dec){ changeQty(dec.dataset.dec,-1); return; }
+      const rem = e.target.closest('[data-rem]'); if(rem){ removeFromCart(rem.dataset.rem); return; }
+    });
+
+    clearCartBtn.addEventListener('click', ()=>{ if(confirm('Clear cart?')){ CART={}; saveCart(); renderCart(); } });
+    searchInput.addEventListener('input', ()=>renderProducts(searchInput.value));
+    clearSearch.addEventListener('click', ()=>{ searchInput.value=''; renderProducts(''); });
+
+    renderProducts(''); renderCart();
+  </script>
+</body>
+</html>
